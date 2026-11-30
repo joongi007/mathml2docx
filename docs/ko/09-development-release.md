@@ -40,6 +40,24 @@ uv 0.13.7 이상이 필요합니다. 의존성은 `pyproject.toml`에서 관리�
 릴리스 메타데이터 도구는 Python 3.11 이상이 필요하며 워크플로에서는 3.14로 실행합니다.
 구형 Python에서는 해당 도구의 테스트만 건너뛰고 문서 변환 테스트는 유지합니다.
 
+### 문서 사이트 방문 통계
+
+배포된 문서는 `docs_site/analytics.js`를 통해 Google Tag Manager 컨테이너
+`GTM-5BJ6LNX8`을 불러옵니다. Google Analytics 태그는 해당 컨테이너에서 관리하고,
+변경 후에는 Tag Manager에서 게시하세요. 별도의 GA4 코드를 함께 넣으면 페이지 조회가
+중복 집계될 수 있습니다.
+
+로더는 `https://joongi007.github.io/mathml2docx/`와 그 하위 문서에서만 실행됩니다.
+로컬 빌드, 삽입된 미리보기, 다른 사이트에서는 컨테이너를 불러오지 않습니다.
+Global Privacy Control이나 Do Not Track이 설정된 브라우저에서도 불러오지 않습니다.
+Python 패키지에는 방문 통계 수집 기능이 없습니다.
+
+문서의 CSP는 Google 태그 스크립트와 Analytics 수집 주소를 허용하면서 인라인
+스크립트와 `eval` 차단을 유지합니다. 광고 태그, Custom JavaScript 변수, 미리보기 모드에는
+추가 권한이 필요할 수 있습니다. 임의 스크립트를 허용하지 말고 필요한 변경을 개별 검토하세요.
+방문 통계를 제거하려면 `docs_site/page.html`의 로더와 `scripts/site_security.py`의
+Google 주소를 제거한 뒤 사이트를 다시 빌드·배포합니다.
+
 ## Python 3.6 호환성
 
 의존성 범위는 구형 Python에서 동작하는 릴리스를 허용합니다. Python 3.6에서는

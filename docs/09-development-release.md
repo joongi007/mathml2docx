@@ -41,6 +41,25 @@ page images and DOCX are build artifacts.
 Release metadata tooling uses Python 3.11+; the workflow explicitly runs it on 3.14.
 Its tests are skipped on older runtime interpreters without excluding conversion tests.
 
+### Documentation analytics
+
+The hosted documentation loads Google Tag Manager container `GTM-5BJ6LNX8` through
+`docs_site/analytics.js`. Manage the Google Analytics tag in that container and
+publish container changes in Tag Manager. Do not also add a separate GA4 snippet,
+which can count page views twice.
+
+The loader runs only on `https://joongi007.github.io/mathml2docx/` and its document
+pages. Local builds, embedded previews and other sites do not load the container.
+Global Privacy Control and Do Not Track requests also disable the loader. The
+Python package does not collect analytics.
+
+The documentation CSP permits the Google tag script and Analytics collection
+endpoints while continuing to block inline scripts and `eval`. Advertising tags,
+Custom JavaScript variables and preview-mode resources may need additional
+permissions; review those changes individually rather than allowing arbitrary
+scripts. To remove tracking, remove the loader from `docs_site/page.html` and the
+Google origins from `scripts/site_security.py`, then rebuild and deploy the site.
+
 ## Python 3.6 compatibility
 
 Dependency ranges permit compatible historical releases. Python 3.6 selects

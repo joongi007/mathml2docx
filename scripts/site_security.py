@@ -6,8 +6,12 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 
 SITE_CSP = (
-    "default-src 'none'; script-src 'self'; style-src 'self'; "
-    "img-src 'self' data:; frame-src 'self'; connect-src 'self'; "
+    "default-src 'none'; script-src 'self' https://www.googletagmanager.com; "
+    "style-src 'self'; "
+    "img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; "
+    "frame-src 'self'; "
+    "connect-src 'self' https://www.googletagmanager.com "
+    "https://*.google-analytics.com https://www.google.com; "
     "base-uri 'none'; form-action 'none'; object-src 'none'"
 )
 
